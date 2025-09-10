@@ -1,3 +1,124 @@
+# ✅ Todo App (Laravel)
+
+A simple **Task Management Application** built with Laravel.  
+This app allows users to create, update, delete, and filter tasks by their status.  
+
+---
+
+## 📌 Description
+This project includes manual registration and seeding processes after the initial setup. Once the project is running:
+
+1. Perform manual registration or modify the seeder file as needed.
+2. After registration or seeder update, log in to the system.
+3. Once logged in, the task navbar appears.
+4. Click on the task navbar to access and manage tasks.
+
+---
+
+## 🚀 Features
+
+- ➕ Create, ✏️ Edit, 🗑 Delete tasks
+- 📌 Mark task as **Completed**
+- ⏰ Filter tasks:
+  - All Tasks
+  - Completed Tasks
+  - Pending Tasks
+  - Overdue Tasks
+  - Next 7 Days
+- 👤 User-specific tasks (tasks are linked with logged-in user)
+- 📊 Dashboard counts for Completed, Pending, and Overdue tasks
+- 📅 Scheduled command to automatically mark overdue tasks
+
+---
+
+## ⚙️ Setup Instructions
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/ranjan7079/todo-app.git
+   cd todo-app
+
+2. Install dependencies
+
+composer install
+composer update
+npm install && npm run dev
+
+
+3. Create .env file
+
+cp .env.example .env
+
+
+4. Setup database in .env and run migrations
+
+php artisan migrate
+
+
+5. Start the development server
+
+php artisan serve
+
+
+## Admin / User Credentials
+
+You can either:
+
+Manually register via the UI
+or
+
+Seed a default admin user in DatabaseSeeder.php
+
+## Usage
+
+Register or log in with your credentials
+Create, edit, and delete tasks with deadlines
+Mark tasks as completed via the task list
+Filter tasks by status using the dropdown filters
+View task status distribution on the dashboard chart
+
+## Task Filtering
+
+Supports filtering tasks by status query parameter:
+All tasks
+Completed tasks
+Pending tasks → (not completed, due date today or later)
+Overdue tasks → (not completed, due date passed)
+Next 7 Days → (due date between today and +7 days)
+Example URL:
+/tasks?status=overdue
+
+## Dashboard Chart
+
+The dashboard shows a dynamic bar chart using Chart.js representing the count of tasks by status:
+Completed
+Pending
+Overdue
+The chart updates based on the authenticated user's tasks and displays counts in real-time when the page is refreshed.
+
+## Scheduled Commands
+Laravel's scheduler runs a daily command to update task statuses (mark tasks as overdue if needed).
+Run manually:
+php artisan tasks:update-status
+
+Run scheduler:
+php artisan schedule:run
+
+# Demo Video
+video link: https://www.awesomescreenshot.com/video/44055092?key=958f615cd1c16a65896c168bb045ee61
+
+# Tech Stack
+Laravel 9+
+PHP 8+
+MySQL
+Bootstrap 5
+Blade Templates
+Chart.js
+
+
+
+<!-- ============================================================================ -->
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
@@ -64,3 +185,5 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+
